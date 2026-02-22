@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenBSD Porting"
+  short_description: "Create and review OpenBSD ports"
+  default_prompt: "Use $openbsd-porting to prepare a new OpenBSD port."
