@@ -27,6 +27,10 @@ and set: `PORTSDIR_PATH`, `WRKOBJDIR`, `DISTDIR`,
 
 Create `Makefile`, `distinfo`, `pkg/DESCR`, `pkg/PLIST`, and
 `crates.inc` (for Rust).  Avoid `$OpenBSD$` tags in `pkg/PLIST`.
+Run `make update-plist` early when packaging large CLI suites to
+surface public `bin/` name collisions before finalizing wrappers or
+`CONFLICTS`. When only a few command names collide, prefer renamed
+OpenBSD wrapper names over package-wide `CONFLICTS`.
 
 3. **Pin dependencies**
 
@@ -42,7 +46,9 @@ distfiles exist.
 5. **Build and test**
 
 Run `make test` and fix upstream issues instead of disabling tests
-when possible.
+when possible. For a full rebuild verification, run `make clean=all`
+and `make package` as separate invocations; the ports framework
+rejects mixing `clean=all` with `package`.
 
 6. **Run portcheck**
 
@@ -87,6 +93,10 @@ validate with `portcheck`.
   disabling tests unless unavoidable.
 - Git dependencies: replace branch-based deps with pinned `rev` and
   `DIST_TUPLE` plus patches.
+- Files processed by `SUBST_PROGRAM`: avoid shell variables named
+  `${PREFIX}` for runtime path discovery, because `SUBST_VARS`
+  rewrites `${PREFIX}` to the fake install prefix during packaging.
+  Use a differently named runtime variable instead.
 
 ## References
 
